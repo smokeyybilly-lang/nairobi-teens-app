@@ -1,1 +1,141 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171329">
+<title>Nairobi Teens App | 18+</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#100e1c;color:white}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold;color:#ff6095}
+.logo span{color:white}
+.tag{font-size:11px;background:#35223b;padding:7px 12px;border-radius:20px}
+main{max-width:480px;margin:auto;padding:25px 22px}
+.hero{text-align:center;padding:45px 10px 30px}
+.heart{font-size:55px}
+h1{font-size:37px;margin:15px 0 10px}
+h1 span{color:#ff6095}
+p{color:#bdb8ca;line-height:1.6}
+.notice{background:#241d34;border:1px solid #51405e;padding:16px;border-radius:14px;margin:20px 0}
+.notice strong{color:#ff83a9}
+button{border:0;border-radius:12px;padding:15px;width:100%;font-size:16px;font-weight:bold;background:#f34e87;color:white;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#332b43;margin-top:12px}
+input{width:100%;padding:15px;margin:8px 0 15px;background:#211c30;border:1px solid #51405e;border-radius:10px;color:white;font-size:16px}
+label{font-size:14px;color:#ddd}
+.card{background:#1c192b;border:1px solid #373047;border-radius:17px;padding:20px;margin-top:20px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.feature{background:#211c30;padding:17px;border-radius:13px}
+.feature b{display:block;margin-bottom:7px}
+small{color:#aaa}
+footer{text-align:center;color:#827b91;padding:35px 15px;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">♥ <span>Nairobi Teens App</span></div>
+<div class="tag">18+ ONLY</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="heart">💗</div>
+<h1>Meet. <span>Connect.</span><br>Belong.</h1>
+<p>Discover meaningful connections with adults in Kenya. Your next great connection starts here.</p>
+</section>
+
+<div class="notice">
+<strong>Adults only — 18+</strong>
+<p>This platform is exclusively for adults aged 18 and above. You must be at least 18 to register.</p>
+</div>
+
+<section id="welcome">
+<button onclick="showSignup()">Create an account</button>
+<button class="secondary" onclick="showLogin()">Log in</button>
+</section>
+
+<section id="signup" class="card hidden">
+<h2>Create your account</h2>
+<p>Start by confirming your age.</p>
+<form id="signupForm">
+<label>First name</label>
+<input id="name" placeholder="Your first name" required maxlength="40">
+<label>Email address</label>
+<input id="email" type="email" placeholder="you@example.com" required>
+<label>Date of birth</label>
+<input id="dob" type="date" required>
+<label>Password</label>
+<input id="password" type="password" placeholder="Create a password" required minlength="8">
+<button type="submit">Continue</button>
+</form>
+<button class="secondary" onclick="home()">Back</button>
+<p id="message"></p>
+</section>
+
+<section id="login" class="card hidden">
+<h2>Welcome back</h2>
+<label>Email address</label>
+<input type="email" placeholder="Your email">
+<label>Password</label>
+<input type="password" placeholder="Your password">
+<p>Account login will be connected when we build the secure backend.</p>
+<button onclick="home()">Back</button>
+</section>
+
+<div class="features">
+<div class="feature">💞<b>Real connections</b><small>Meet new people.</small></div>
+<div class="feature">📍<b>Discover nearby</b><small>Start with Kenya.</small></div>
+<div class="feature">💬<b>Private chats</b><small>Chat with matches.</small></div>
+<div class="feature">🛡️<b>Safety first</b><small>Block and report users.</small></div>
+</div>
+</main>
+
+<footer>
+Nairobi Teens App · Adults 18+ only<br>
+Meet. Connect. Belong.<br>
+This is an early preview. Registration and matching are not live yet.
+</footer>
+
+<script>
+function home(){
+document.getElementById('welcome').classList.remove('hidden');
+document.getElementById('signup').classList.add('hidden');
+document.getElementById('login').classList.add('hidden');
+}
+function showSignup(){
+document.getElementById('welcome').classList.add('hidden');
+document.getElementById('signup').classList.remove('hidden');
+}
+function showLogin(){
+document.getElementById('welcome').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+}
+document.getElementById('signupForm').addEventListener('submit',function(e){
+e.preventDefault();
+const dob=new Date(document.getElementById('dob').value);
+const today=new Date();
+let age=today.getFullYear()-dob.getFullYear();
+const month=today.getMonth()-dob.getMonth();
+if(month<0||(month===0&&today.getDate()<dob.getDate()))age--;
+const message=document.getElementById('message');
+if(!dob.getTime()||dob>today){
+message.textContent="Please enter a valid date of birth.";
+message.style.color="#ff83a9";
+return;
+}
+if(age<18){
+message.textContent="Sorry, this platform is only for adults aged 18 and above.";
+message.style.color="#ff83a9";
+return;
+}
+message.textContent="Age check passed. Secure account registration will be enabled in the next development stage.";
+message.style.color="#8be6a4";
+});
+</script>
+</body>
+  </html>
+
